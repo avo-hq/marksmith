@@ -1220,6 +1220,16 @@
     -webkit-transform: scale(1);
   }
 }
+.marksmith [hidden] {
+  display: none !important;
+}
+.marksmith-toolbar[hidden] + .marksmith-editor-content {
+  border-top-width: 0;
+}
+.marksmith-toolbar[hidden] + .marksmith-editor-content .marksmith-textarea {
+  border-top-left-radius: var(--ms-radius-md);
+  border-top-right-radius: var(--ms-radius-md);
+}
 @keyframes spin {
   to {
     transform: rotate(360deg);
