@@ -3250,7 +3250,7 @@ class marksmith_controller extends Controller {
     fileUploadsEnabled: { type: Boolean, default: true },
   }
 
-  static targets = ['fieldContainer', 'fieldElement', 'previewPane', 'writeTabButton', 'previewTabButton', 'toolbar']
+  static targets = ['fieldContainer', 'fieldElement', 'previewPane', 'writeTabButton', 'previewTabButton', 'toolbar', 'enhanced']
 
   activeTabClass = "active"
 
@@ -3259,6 +3259,9 @@ class marksmith_controller extends Controller {
   }
 
   connect() {
+    // Reveal the UI that only works with JavaScript (toolbar, tabs, uploads)
+    this.enhancedTargets.forEach((el) => { el.hidden = false; });
+
     subscribe(this.fieldElementTarget);
 
     // Install all the hotkeys on the page

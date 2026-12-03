@@ -74,3 +74,17 @@
     -webkit-transform: scale(1);
   }
 }
+
+/* Progressive enhancement: JS-only UI starts hidden and is revealed by the controller */
+.marksmith [hidden] {
+  display: none !important;
+}
+
+.marksmith-toolbar[hidden] + .marksmith-editor-content {
+  border-top-width: 0;
+}
+
+.marksmith-toolbar[hidden] + .marksmith-editor-content .marksmith-textarea {
+  border-top-left-radius: var(--ms-radius-md);
+  border-top-right-radius: var(--ms-radius-md);
+}
