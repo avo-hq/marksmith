@@ -234,11 +234,11 @@ function eventToHotkeyString(event, platform = navigator.platform) {
             hotkeyString.push(modifierKeyNames[i]);
     }
     if (!modifierKeyNames.includes(key)) {
-        const altNormalizedKey = hotkeyString.includes('Alt') && matchApplePlatform.test(platform) ? (_a = macosSymbolLayerKeys[key]) !== null && _a !== undefined ? _a : key : key;
+        const altNormalizedKey = hotkeyString.includes('Alt') && matchApplePlatform.test(platform) ? (_a = macosSymbolLayerKeys[key]) !== null && _a !== void 0 ? _a : key : key;
         const shiftNormalizedKey = hotkeyString.includes('Shift') && matchApplePlatform.test(platform)
-            ? (_b = macosUppercaseLayerKeys[altNormalizedKey]) !== null && _b !== undefined ? _b : altNormalizedKey
+            ? (_b = macosUppercaseLayerKeys[altNormalizedKey]) !== null && _b !== void 0 ? _b : altNormalizedKey
             : altNormalizedKey;
-        const syntheticKey = (_c = syntheticKeyNames[shiftNormalizedKey]) !== null && _c !== undefined ? _c : shiftNormalizedKey;
+        const syntheticKey = (_c = syntheticKeyNames[shiftNormalizedKey]) !== null && _c !== void 0 ? _c : shiftNormalizedKey;
         hotkeyString.push(syntheticKey);
     }
     return hotkeyString.join('+');
@@ -254,7 +254,7 @@ const matchApplePlatform = /Mac|iPod|iPhone|iPad/i;
 function localizeMod(hotkey, platform) {
     var _a;
     const ssrSafeWindow = typeof window === 'undefined' ? undefined : window;
-    const safePlatform = (_a = ssrSafeWindow === null || ssrSafeWindow === undefined ? undefined : ssrSafeWindow.navigator.platform) !== null && _a !== undefined ? _a : '';
+    const safePlatform = (_a = ssrSafeWindow === null || ssrSafeWindow === void 0 ? void 0 : ssrSafeWindow.navigator.platform) !== null && _a !== void 0 ? _a : '';
     const localModifier = matchApplePlatform.test(safePlatform) ? 'Meta' : 'Control';
     return hotkey.replace('Mod', localModifier);
 }
@@ -292,7 +292,7 @@ class SequenceTracker {
         var _a;
         this.killTimer();
         this._path = [];
-        (_a = this.onReset) === null || _a === undefined ? undefined : _a.call(this);
+        (_a = this.onReset) === null || _a === void 0 ? void 0 : _a.call(this);
     }
     killTimer() {
         if (this.timer != null) {

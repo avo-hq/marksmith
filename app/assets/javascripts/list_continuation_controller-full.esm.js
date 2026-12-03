@@ -89,11 +89,6 @@ var ListContinuationController = (function () {
     })();
 
     ({
-        controllerAttribute: "data-controller",
-        actionAttribute: "data-action",
-        targetAttribute: "data-target",
-        targetAttributeForScope: (identifier) => `data-${identifier}-target`,
-        outletAttributeForScope: (identifier, outlet) => `data-${identifier}-${outlet}-outlet`,
         keyMappings: Object.assign(Object.assign({ enter: "Enter", tab: "Tab", esc: "Escape", space: " ", up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight", home: "Home", end: "End", page_up: "PageUp", page_down: "PageDown" }, objectFromEntries("abcdefghijklmnopqrstuvwxyz".split("").map((c) => [c, c]))), objectFromEntries("0123456789".split("").map((n) => [n, n]))),
     });
     function objectFromEntries(array) {
