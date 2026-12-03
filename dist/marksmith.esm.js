@@ -768,6 +768,11 @@ function getOwnStaticObjectPairs(constructor, propertyName) {
 })();
 
 ({
+    controllerAttribute: "data-controller",
+    actionAttribute: "data-action",
+    targetAttribute: "data-target",
+    targetAttributeForScope: (identifier) => `data-${identifier}-target`,
+    outletAttributeForScope: (identifier, outlet) => `data-${identifier}-${outlet}-outlet`,
     keyMappings: Object.assign(Object.assign({ enter: "Enter", tab: "Tab", esc: "Escape", space: " ", up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight", home: "Home", end: "End", page_up: "PageUp", page_down: "PageDown" }, objectFromEntries("abcdefghijklmnopqrstuvwxyz".split("").map((c) => [c, c]))), objectFromEntries("0123456789".split("").map((n) => [n, n]))),
 });
 function objectFromEntries(array) {
@@ -2355,8 +2360,8 @@ async function post (url, options) {
 
 function insertText(textarea, text) {
     var _a, _b, _c;
-    const before = textarea.value.slice(0, (_a = textarea.selectionStart) !== null && _a !== void 0 ? _a : undefined);
-    const after = textarea.value.slice((_b = textarea.selectionEnd) !== null && _b !== void 0 ? _b : undefined);
+    const before = textarea.value.slice(0, (_a = textarea.selectionStart) !== null && _a !== undefined ? _a : undefined);
+    const after = textarea.value.slice((_b = textarea.selectionEnd) !== null && _b !== undefined ? _b : undefined);
     let canInsertText = true;
     textarea.contentEditable = 'true';
     try {
@@ -2366,7 +2371,7 @@ function insertText(textarea, text) {
         canInsertText = false;
     }
     textarea.contentEditable = 'false';
-    if (canInsertText && !textarea.value.slice(0, (_c = textarea.selectionStart) !== null && _c !== void 0 ? _c : undefined).endsWith(text)) {
+    if (canInsertText && !textarea.value.slice(0, (_c = textarea.selectionStart) !== null && _c !== undefined ? _c : undefined).endsWith(text)) {
         canInsertText = false;
     }
     if (!canInsertText) {
@@ -2399,7 +2404,7 @@ function unsetSkipFormattedFlag(event) {
 }
 function shouldSkipFormatting(el) {
     var _a;
-    const shouldSkipFormattingState = (_a = skipFormattingMap.get(el)) !== null && _a !== void 0 ? _a : false;
+    const shouldSkipFormattingState = (_a = skipFormattingMap.get(el)) !== null && _a !== undefined ? _a : false;
     return shouldSkipFormattingState;
 }
 function installAround(el, installCallbacks, optionConfig) {
@@ -2461,7 +2466,7 @@ function convertToMarkdown(plaintext, walker) {
         index++;
         const text = isLink(currentNode)
             ? (currentNode.textContent || '').replace(/[\t\n\r ]+/g, ' ')
-            : (currentNode === null || currentNode === void 0 ? void 0 : currentNode.wholeText) || '';
+            : (currentNode === null || currentNode === undefined ? undefined : currentNode.wholeText) || '';
         if (isEmptyString(text)) {
             currentNode = walker.nextNode();
             continue;
@@ -2490,11 +2495,11 @@ function isWithinUserMention(textarea) {
     return previousChar === '@';
 }
 function isEmptyString(text) {
-    return !text || (text === null || text === void 0 ? void 0 : text.trim().length) === 0;
+    return !text || (text === null || text === undefined ? undefined : text.trim().length) === 0;
 }
 function isLink(node) {
     var _a;
-    return ((_a = node.tagName) === null || _a === void 0 ? void 0 : _a.toLowerCase()) === 'a' && node.hasAttribute('href');
+    return ((_a = node.tagName) === null || _a === undefined ? undefined : _a.toLowerCase()) === 'a' && node.hasAttribute('href');
 }
 function hasHTML(transfer) {
     return transfer.types.includes('text/html');
@@ -2524,11 +2529,11 @@ function areEqualLinks(link1, link2) {
 }
 function isUserMention(link) {
     var _a;
-    return ((_a = link.textContent) === null || _a === void 0 ? void 0 : _a.slice(0, 1)) === '@' && link.getAttribute('data-hovercard-type') === 'user';
+    return ((_a = link.textContent) === null || _a === undefined ? undefined : _a.slice(0, 1)) === '@' && link.getAttribute('data-hovercard-type') === 'user';
 }
 function isTeamMention(link) {
     var _a;
-    return ((_a = link.textContent) === null || _a === void 0 ? void 0 : _a.slice(0, 1)) === '@' && link.getAttribute('data-hovercard-type') === 'team';
+    return ((_a = link.textContent) === null || _a === undefined ? undefined : _a.slice(0, 1)) === '@' && link.getAttribute('data-hovercard-type') === 'team';
 }
 
 function install$4(el) {
@@ -2601,7 +2606,7 @@ function isImageLink(url) {
 const pasteLinkAsPlainTextOverSelectedTextMap = new WeakMap();
 function install$3(el, optionConfig) {
     var _a;
-    pasteLinkAsPlainTextOverSelectedTextMap.set(el, ((_a = optionConfig === null || optionConfig === void 0 ? void 0 : optionConfig.defaultPlainTextPaste) === null || _a === void 0 ? void 0 : _a.urlLinks) === true);
+    pasteLinkAsPlainTextOverSelectedTextMap.set(el, ((_a = optionConfig === null || optionConfig === undefined ? undefined : optionConfig.defaultPlainTextPaste) === null || _a === undefined ? undefined : _a.urlLinks) === true);
     el.addEventListener('paste', onPaste$2);
 }
 function uninstall$3(el) {
@@ -2611,7 +2616,7 @@ function onPaste$2(event) {
     var _a;
     const { currentTarget: el } = event;
     const element = el;
-    const shouldPasteAsPlainText = (_a = pasteLinkAsPlainTextOverSelectedTextMap.get(element)) !== null && _a !== void 0 ? _a : false;
+    const shouldPasteAsPlainText = (_a = pasteLinkAsPlainTextOverSelectedTextMap.get(element)) !== null && _a !== undefined ? _a : false;
     const shouldSkipDefaultBehavior = shouldSkipFormatting(element);
     if ((!shouldPasteAsPlainText && shouldSkipDefaultBehavior) ||
         (shouldPasteAsPlainText && !shouldSkipDefaultBehavior)) {
@@ -3032,11 +3037,11 @@ function eventToHotkeyString(event, platform = navigator.platform) {
             hotkeyString.push(modifierKeyNames[i]);
     }
     if (!modifierKeyNames.includes(key)) {
-        const altNormalizedKey = hotkeyString.includes('Alt') && matchApplePlatform.test(platform) ? (_a = macosSymbolLayerKeys[key]) !== null && _a !== void 0 ? _a : key : key;
+        const altNormalizedKey = hotkeyString.includes('Alt') && matchApplePlatform.test(platform) ? (_a = macosSymbolLayerKeys[key]) !== null && _a !== undefined ? _a : key : key;
         const shiftNormalizedKey = hotkeyString.includes('Shift') && matchApplePlatform.test(platform)
-            ? (_b = macosUppercaseLayerKeys[altNormalizedKey]) !== null && _b !== void 0 ? _b : altNormalizedKey
+            ? (_b = macosUppercaseLayerKeys[altNormalizedKey]) !== null && _b !== undefined ? _b : altNormalizedKey
             : altNormalizedKey;
-        const syntheticKey = (_c = syntheticKeyNames[shiftNormalizedKey]) !== null && _c !== void 0 ? _c : shiftNormalizedKey;
+        const syntheticKey = (_c = syntheticKeyNames[shiftNormalizedKey]) !== null && _c !== undefined ? _c : shiftNormalizedKey;
         hotkeyString.push(syntheticKey);
     }
     return hotkeyString.join('+');
@@ -3052,7 +3057,7 @@ const matchApplePlatform = /Mac|iPod|iPhone|iPad/i;
 function localizeMod(hotkey, platform) {
     var _a;
     const ssrSafeWindow = typeof window === 'undefined' ? undefined : window;
-    const safePlatform = (_a = ssrSafeWindow === null || ssrSafeWindow === void 0 ? void 0 : ssrSafeWindow.navigator.platform) !== null && _a !== void 0 ? _a : '';
+    const safePlatform = (_a = ssrSafeWindow === null || ssrSafeWindow === undefined ? undefined : ssrSafeWindow.navigator.platform) !== null && _a !== undefined ? _a : '';
     const localModifier = matchApplePlatform.test(safePlatform) ? 'Meta' : 'Control';
     return hotkey.replace('Mod', localModifier);
 }
@@ -3090,7 +3095,7 @@ class SequenceTracker {
         var _a;
         this.killTimer();
         this._path = [];
-        (_a = this.onReset) === null || _a === void 0 ? void 0 : _a.call(this);
+        (_a = this.onReset) === null || _a === undefined ? undefined : _a.call(this);
     }
     killTimer() {
         if (this.timer != null) {
