@@ -36,10 +36,10 @@
     "@tailwindcss/cli": "^4.0.0",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.0.0",
-    "lodash": "^4.17.21",
-    "rollup": "^4.31.0",
+    "lodash": "^4.18.0",
+    "rollup": "^4.59.0",
     "tailwindcss": "^4.0.0",
-    "vite": "^5.4.11",
+    "vite": "^6.4.4",
     "vite-plugin-ruby": "^5.1.1"
   },
   "scripts": {
@@ -50,5 +50,8 @@
   "dependencies": {
     "@github/hotkey": "^3.1.1",
     "vite-plugin-rails": "^0.5.0"
+  },
+  "resolutions": {
+    "@tailwindcss/typography/postcss-selector-parser": "^6.1.5"
   }
 }
