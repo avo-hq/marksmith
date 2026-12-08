@@ -1,5 +1,6 @@
 <%= field_wrapper **field_wrapper_args, full_width: true do %>
   <%= @form.marksmith @field.id,
+    value: @field.value,
     gallery: {
       enabled: @field.gallery_enabled?,
       open_path: avo.attach_media_path,

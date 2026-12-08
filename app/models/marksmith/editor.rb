@@ -98,8 +98,10 @@ class Marksmith::Editor
     form&.field_name(name) || name
   end
 
+  # `form_with` without a model (an Avo action's form) has `false` for its object, so read only what the object has,
+  # as Rails' own form fields do.
   def value
-    form&.object&.send(name) || @value || nil
+    (form.object.public_send(name) if form&.object.respond_to?(name)) || @value
   end
 
   def textarea_id
