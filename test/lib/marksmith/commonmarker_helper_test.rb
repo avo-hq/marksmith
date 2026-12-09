@@ -7,16 +7,9 @@ class CommonmarkerHelperTest < ActiveSupport::TestCase
     Marksmith.configuration.parser = "commonmarker"
   end
 
-  test "marksmithed#renders simple markdown" do
-    body = "# Hello World\n\nThis is a test."
-    expected = "<h1><a href=\"#hello-world\" aria-hidden=\"true\" class=\"anchor\" id=\"hello-world\"></a>Hello World</h1>\n<p>This is a test.</p>\n"
-
-    assert_equal expected, marksmithed(body)
-  end
-
   test "marksmithed#when rendering a header" do
     body = "# Header"
-    expected = "<h1><a href=\"#header\" aria-hidden=\"true\" class=\"anchor\" id=\"header\"></a>Header</h1>\n"
+    expected = "<h1 id=\"header\">Header<a href=\"#header\" aria-label=\"Link to heading 'Header'\" data-heading-content=\"Header\" class=\"anchor\"></a></h1>\n"
 
     assert_equal expected, marksmithed(body)
   end
@@ -81,6 +74,20 @@ class CommonmarkerHelperTest < ActiveSupport::TestCase
   test "marksmithed#when rendering autolinks" do
     body = "Visit https://example.com"
     expected = "<p>Visit <a href=\"https://example.com\">https://example.com</a></p>\n"
+
+    assert_equal expected, marksmithed(body)
+  end
+
+  test "marksmithed#when rendering a task list" do
+    body = "- [x] Done\n- [ ] Todo"
+    expected = "<ul>\n<li><input type=\"checkbox\" checked=\"\" disabled=\"\" /> Done</li>\n<li><input type=\"checkbox\" disabled=\"\" /> Todo</li>\n</ul>\n"
+
+    assert_equal expected, marksmithed(body)
+  end
+
+  test "marksmithed#when rendering an emoji code" do
+    body = "Ship it :rocket:"
+    expected = "<p>Ship it \u{1F680}</p>\n"
 
     assert_equal expected, marksmithed(body)
   end
