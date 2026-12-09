@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    marksmith (1.0.1)
+    marksmith (1.0.2)
       activesupport
 
 GEM
