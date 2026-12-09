@@ -1,7 +1,6 @@
 module Marksmith
   class Renderer
-    # commonmarker 3 renders plain CommonMark by default. These were commonmarker 2's defaults, so the
-    # preview keeps GitHub's tables, task lists, autolinks, line breaks and highlighting on either major.
+    # commonmarker 3 renders plain CommonMark by default, so commonmarker 2's defaults are passed by name.
     COMMONMARKER_OPTIONS = {
       render: { hardbreaks: true, github_pre_lang: true },
       extension: { strikethrough: true, table: true, autolink: true, tasklist: true, shortcodes: true, header_ids: "" }

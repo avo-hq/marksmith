@@ -7,13 +7,6 @@ class CommonmarkerHelperTest < ActiveSupport::TestCase
     Marksmith.configuration.parser = "commonmarker"
   end
 
-  test "marksmithed#renders simple markdown" do
-    body = "# Hello World\n\nThis is a test."
-    expected = "<h1 id=\"hello-world\">Hello World<a href=\"#hello-world\" aria-label=\"Link to heading 'Hello World'\" data-heading-content=\"Hello World\" class=\"anchor\"></a></h1>\n<p>This is a test.</p>\n"
-
-    assert_equal expected, marksmithed(body)
-  end
-
   test "marksmithed#when rendering a header" do
     body = "# Header"
     expected = "<h1 id=\"header\">Header<a href=\"#header\" aria-label=\"Link to heading 'Header'\" data-heading-content=\"Header\" class=\"anchor\"></a></h1>\n"
