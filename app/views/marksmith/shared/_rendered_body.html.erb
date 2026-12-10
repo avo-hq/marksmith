@@ -1,3 +1,4 @@
+<% sanitizer = ActionView::Helpers::SanitizeHelper.sanitizer_vendor.safe_list_sanitizer %>
 <%= content_tag :div, class: "marksmith-rendered-body ms:block ms:w-full ms:prose ms:max-w-none ms:prose-neutral ms:dark:prose-invert" do %>
-  <%= sanitize(body, tags: %w(table th tr td span) + ActionView::Helpers::SanitizeHelper.sanitizer_vendor.safe_list_sanitizer.allowed_tags.to_a) %>
+  <%= sanitize(body, tags: %w(table th tr td span audio) + sanitizer.allowed_tags.to_a, attributes: sanitizer.allowed_attributes.dup.merge(%w(controls))) %>
 <% end %>

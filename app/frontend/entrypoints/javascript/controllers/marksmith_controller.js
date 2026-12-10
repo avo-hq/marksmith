@@ -114,7 +114,7 @@ export default class extends Controller {
     const fileInput = document.createElement('input')
     fileInput.type = 'file'
     fileInput.multiple = true
-    fileInput.accept = 'image/*,.pdf,.doc,.docx,.txt'
+    fileInput.accept = 'image/*,.pdf,.doc,.docx,.txt,audio/*'
 
     fileInput.addEventListener('change', (e) => {
       this.#uploadFiles(e.target.files)

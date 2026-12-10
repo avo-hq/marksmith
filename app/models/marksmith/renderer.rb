@@ -6,19 +6,23 @@ module Marksmith
       extension: { strikethrough: true, table: true, autolink: true, tasklist: true, shortcodes: true, header_ids: "" }
     }.freeze
     COMMONMARKER_PLUGINS = { syntax_highlighter: { theme: "base16-ocean.dark" } }.freeze
+    AUDIO_EXTENSIONS = %w[aac flac m4a mp3 oga ogg opus wav].freeze
+    AUDIO_LINK_PATTERN = %r{<a href="([^"]+\.(?:#{AUDIO_EXTENSIONS.join("|")}))">(.*?)</a>}im
 
     def initialize(body:)
       @body = body
     end
 
     def render
-      if Marksmith.configuration.parser == "commonmarker"
+      html = if Marksmith.configuration.parser == "commonmarker"
         render_commonmarker
       elsif Marksmith.configuration.parser == "kramdown"
         render_kramdown
       else
         render_redcarpet
       end
+
+      embed_audio_links(html)
     end
 
     def render_commonmarker
@@ -37,6 +41,14 @@ module Marksmith
     def render_kramdown
       body = @body.to_s.dup.force_encoding("utf-8")
       Kramdown::Document.new(body).to_html
+    end
+
+    private
+
+    def embed_audio_links(html)
+      html.gsub(AUDIO_LINK_PATTERN) do
+        %(<audio controls src="#{$1}">#{$2}</audio>)
+      end
     end
   end
 end

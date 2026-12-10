@@ -161,4 +161,11 @@ Paragraph two"
 
     assert_equal expected, marksmithed(body)
   end
+
+  test "marksmithed#when rendering an audio link" do
+    body = "[sample.mp3](https://example.com/files/sample.mp3)"
+    expected = "<p><audio controls src=\"https://example.com/files/sample.mp3\">sample.mp3</audio></p>\n"
+
+    assert_equal expected, marksmithed(body)
+  end
 end
