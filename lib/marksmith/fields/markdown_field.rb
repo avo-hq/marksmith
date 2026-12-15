@@ -4,6 +4,9 @@ module Marksmith
       # Avo >= 4.2 lets the editor viewport be resized with a persisted height.
       resizable_editor target: ".marksmith-textarea" if respond_to?(:resizable_editor)
 
+      # Avo >= 4.5.20 passes this to its AI assistant and MCP server, so they write Markdown here and not HTML.
+      self.value_format = "Markdown" if respond_to?(:value_format=)
+
       attr_reader :extra_preview_params,
         :file_uploads,
         :always_show
